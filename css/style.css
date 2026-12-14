@@ -1,4 +1,3 @@
-<style>
 
 :root {
   --navy:#142b46;
@@ -28,6 +27,8 @@ body {
   box-shadow:0 8px 32px #142b4614;
 }
 
+/* HEADER */
+
 header {
   background:var(--navy);
   color:white;
@@ -47,6 +48,8 @@ h1 {
   margin:0 0 18px;
 }
 
+/* CONTACT */
+
 .contact {
   display:flex;
   flex-wrap:wrap;
@@ -59,6 +62,12 @@ h1 {
   color:inherit;
   text-decoration:none;
 }
+
+.contact a:hover {
+  text-decoration:underline;
+}
+
+/* LIVE CLOCK AND WEATHER */
 
 .live-info {
   display:flex;
@@ -88,6 +97,7 @@ h1 {
   font-size:1.5rem;
   font-weight:bold;
   margin-top:3px;
+  overflow-wrap:anywhere;
 }
 
 .live-details {
@@ -95,11 +105,7 @@ h1 {
   font-size:.82rem;
 }
 
-.weather-icon {
-  width:45px;
-  height:45px;
-  vertical-align:middle;
-}
+/* MAIN CONTENT */
 
 main {
   padding:34px 52px 48px;
@@ -127,6 +133,8 @@ p {
   font-size:1.02rem;
 }
 
+/* SKILLS */
+
 .skills {
   display:flex;
   flex-wrap:wrap;
@@ -142,7 +150,10 @@ p {
   font-size:.9rem;
 }
 
-.job, .education {
+/* EXPERIENCE */
+
+.job,
+.education {
   margin:0 0 17px;
 }
 
@@ -180,11 +191,15 @@ li {
   margin:3px 0;
 }
 
+/* TWO COLUMNS */
+
 .two-col {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:28px;
 }
+
+/* FOOTER */
 
 footer {
   border-top:1px solid var(--line);
@@ -193,26 +208,54 @@ footer {
   font-size:.85rem;
 }
 
+/* MOBILE RESPONSIVE */
+
 @media(max-width:650px) {
-  .page { margin:0; }
-  header { padding:32px 24px; }
-  main { padding:28px 24px 36px; }
-  footer { padding:15px 24px 22px; }
-  .two-col { grid-template-columns:1fr; gap:0; }
-  .live-card { min-width:100%; }
+
+  .page {
+    margin:0;
+  }
+
+  header {
+    padding:32px 24px;
+  }
+
+  main {
+    padding:28px 24px 36px;
+  }
+
+  footer {
+    padding:15px 24px 22px;
+  }
+
+  .two-col {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
+  .live-card {
+    min-width:100%;
+  }
+
 }
 
+/* PRINT */
+
 @media print {
-  body { background:white; }
+
+  body {
+    background:white;
+  }
+
   .page {
     margin:0;
     box-shadow:none;
     max-width:none;
   }
+
   header {
     print-color-adjust:exact;
     -webkit-print-color-adjust:exact;
   }
-}
 
-</style>
+}
