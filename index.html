@@ -1,103 +1,693 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Electrical Engineering educator and laboratory instructor with 20+ years of teaching and technical experience." />
-  <title>Rami Aburabie | Electrical Engineering</title>
-  <style>
-    :root { --navy:#142b46; --blue:#2563a6; --ink:#243244; --muted:#617184; --line:#dce4ec; --paper:#fff; --bg:#f2f5f8; }
-    * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 Arial, Helvetica, sans-serif; }
-    .page { max-width:960px; margin:34px auto; background:var(--paper); box-shadow:0 8px 32px #142b4614; }
-    header { background:var(--navy); color:white; padding:42px 52px 34px; }
-    h1 { margin:0 0 6px; font-size:clamp(2rem,5vw,2.8rem); line-height:1.15; letter-spacing:-.5px; }
-    .headline { color:#d6e6f7; font-size:1.12rem; margin:0 0 18px; }
-    .contact { display:flex; flex-wrap:wrap; gap:8px 20px; color:#edf4fb; font-size:.93rem; }
-    .contact a { color:inherit; text-decoration:none; }
-    main { padding:34px 52px 48px; }
-    section { margin:0 0 27px; }
-    h2 { color:var(--navy); text-transform:uppercase; letter-spacing:1.2px; font-size:1.02rem; margin:0 0 12px; padding-bottom:7px; border-bottom:2px solid var(--line); }
-    p { margin:0 0 9px; }
-    .summary { font-size:1.02rem; }
-    .skills { display:flex; flex-wrap:wrap; gap:8px; }
-    .skills span { background:#edf3f9; color:#23496f; border:1px solid #dbe7f2; border-radius:4px; padding:5px 10px; font-size:.9rem; }
-    .job, .education { margin:0 0 17px; }
-    .job-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; }
-    h3 { font-size:1.02rem; margin:0; color:#1d3045; }
-    .date { color:var(--muted); font-size:.92rem; white-space:nowrap; }
-    .org { color:var(--blue); font-weight:600; margin:1px 0 6px; }
-    ul { margin:5px 0 0; padding-left:19px; }
-    li { margin:3px 0; }
-    .two-col { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-    footer { border-top:1px solid var(--line); padding:15px 52px 22px; color:var(--muted); font-size:.85rem; }
-    @media (max-width:650px) { .page { margin:0; } header { padding:32px 24px; } main { padding:28px 24px 36px; } footer { padding:15px 24px 22px; } .two-col { grid-template-columns:1fr; gap:0; } }
-    @media print { body { background:white; } .page { margin:0; box-shadow:none; max-width:none; } header { print-color-adjust:exact; -webkit-print-color-adjust:exact; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Electrical Engineering educator and laboratory instructor with 20+ years of teaching and technical experience.">
+
+<title>Rami Aburabie | Electrical Engineering</title>
+
+<style>
+
+:root {
+  --navy:#142b46;
+  --blue:#2563a6;
+  --ink:#243244;
+  --muted:#617184;
+  --line:#dce4ec;
+  --paper:#fff;
+  --bg:#f2f5f8;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.6 Arial, Helvetica, sans-serif;
+}
+
+.page {
+  max-width:960px;
+  margin:34px auto;
+  background:var(--paper);
+  box-shadow:0 8px 32px #142b4614;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:42px 52px 34px;
+}
+
+h1 {
+  margin:0 0 6px;
+  font-size:clamp(2rem,5vw,2.8rem);
+  line-height:1.15;
+  letter-spacing:-.5px;
+}
+
+.headline {
+  color:#d6e6f7;
+  font-size:1.12rem;
+  margin:0 0 18px;
+}
+
+.contact {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 20px;
+  color:#edf4fb;
+  font-size:.93rem;
+}
+
+.contact a {
+  color:inherit;
+  text-decoration:none;
+}
+
+.live-info {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:22px;
+}
+
+.live-card {
+  background:#ffffff14;
+  border:1px solid #ffffff30;
+  border-radius:8px;
+  padding:13px 16px;
+  min-width:190px;
+  flex:1;
+}
+
+.live-label {
+  color:#d6e6f7;
+  font-size:.82rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.live-value {
+  color:white;
+  font-size:1.5rem;
+  font-weight:bold;
+  margin-top:3px;
+}
+
+.live-details {
+  color:#d6e6f7;
+  font-size:.82rem;
+}
+
+.weather-icon {
+  width:45px;
+  height:45px;
+  vertical-align:middle;
+}
+
+main {
+  padding:34px 52px 48px;
+}
+
+section {
+  margin:0 0 27px;
+}
+
+h2 {
+  color:var(--navy);
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  font-size:1.02rem;
+  margin:0 0 12px;
+  padding-bottom:7px;
+  border-bottom:2px solid var(--line);
+}
+
+p {
+  margin:0 0 9px;
+}
+
+.summary {
+  font-size:1.02rem;
+}
+
+.skills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.skills span {
+  background:#edf3f9;
+  color:#23496f;
+  border:1px solid #dbe7f2;
+  border-radius:4px;
+  padding:5px 10px;
+  font-size:.9rem;
+}
+
+.job, .education {
+  margin:0 0 17px;
+}
+
+.job-head {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:4px 16px;
+}
+
+h3 {
+  font-size:1.02rem;
+  margin:0;
+  color:#1d3045;
+}
+
+.date {
+  color:var(--muted);
+  font-size:.92rem;
+  white-space:nowrap;
+}
+
+.org {
+  color:var(--blue);
+  font-weight:600;
+  margin:1px 0 6px;
+}
+
+ul {
+  margin:5px 0 0;
+  padding-left:19px;
+}
+
+li {
+  margin:3px 0;
+}
+
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+}
+
+footer {
+  border-top:1px solid var(--line);
+  padding:15px 52px 22px;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+@media(max-width:650px) {
+  .page { margin:0; }
+  header { padding:32px 24px; }
+  main { padding:28px 24px 36px; }
+  footer { padding:15px 24px 22px; }
+  .two-col { grid-template-columns:1fr; gap:0; }
+  .live-card { min-width:100%; }
+}
+
+@media print {
+  body { background:white; }
+  .page {
+    margin:0;
+    box-shadow:none;
+    max-width:none;
+  }
+  header {
+    print-color-adjust:exact;
+    -webkit-print-color-adjust:exact;
+  }
+}
+
+</style>
 </head>
+
 <body>
-  <div class="page">
-    <header>
-      <h1>Rami Aburabie</h1>
-      <p class="headline">Electrical Engineering - Lab Instructor</p>
-      <div class="contact">
-        <span>Amman, Jordan</span>
-        <span><a href="mailto:rami.t.aburabie@gmail.com">rami.t.aburabie@gmail.com</a></span>
-        <span><a href="tel:00962-782364265">00962-782364265</a></span>
-        <span><a href="https://www.linkedin.com/in/rami-t-aburabie/" target="_blank" rel="noopener">LinkedIn Profile</a></span>
-      </div>
-    </header>
-    <main>
-      <section>
-        <h2>Professional Profile</h2>
-        <p class="summary">Electrical Engineering professional with more than 20 years of experience in university teaching, laboratory instruction, and technical support. Experienced in delivering practical and theoretical instruction across electronics, electrical circuits, telecommunications, signals and systems, and digital signal processing. Skilled in developing laboratory materials, supporting student projects, operating electronic test equipment, and using MATLAB, Simulink, and Python for engineering education and analysis. Open to academic, laboratory, technical training, and engineering support opportunities.</p>
-      </section>
-      <section>
-        <h2>Core Skills</h2>
-        <div class="skills">
-          <span>Electrical & Electronic Circuits</span><span>Electronics Laboratories</span><span>Digital Signal Processing</span><span>Signals & Systems</span><span>Analog & Digital Communications</span><span>MATLAB / Simulink</span><span>Python</span><span>NumPy · Pandas · SciPy · Matplotlib</span><span>Oscilloscopes & Function Generators</span><span>DC Power Supplies & DMMs</span><span>OrCAD PSpice / Multisim</span><span>Arduino & Raspberry Pi</span><span>Laboratory Safety</span><span>Student Advising</span>
-        </div>
-      </section>
-      <section>
-        <h2>Professional Experience</h2>
-        <div class="job">
-          <div class="job-head"><h3>Instructor & Laboratory Instructor – Electrical Engineering</h3><span class="date">2015–2026</span></div>
-          <div class="org">American University of the Middle East (AUM) | Kuwait</div>
-          <ul>
-            <li>Taught and supported courses and laboratories in Digital Signal Processing, Signals & Systems, and Analog & Digital Communications.</li>
-            <li>Delivered practical sessions using MATLAB/Simulink and Python for engineering analysis and simulation.</li>
-            <li>Supervised electronics experiments using oscilloscopes, function generators, DC power supplies, digital multimeters, PSpice, and Multisim.</li>
-            <li>Prepared laboratory manuals, assessments, experiment instructions, and equipment; supported safe laboratory operation.</li>
-            <li>Guided student projects involving Arduino, Raspberry Pi, sensors, and applied electronics; advised students on registration and academic matters.</li>
-          </ul>
-        </div>
-        <div class="job">
-          <div class="job-head"><h3>Customer Service Representative</h3><span class="date">2010–2015</span></div>
-          <div class="org">Rogers Communications | Canada</div>
-          <ul><li>Worked in customer service, supporting telecommunications customers and resolving service-related enquiries.</li></ul>
-        </div>
-                <div class="job">
-          <div class="job-head"><h3>Electrical Engineering Instructor</h3><span class="date">2003-2010</span></div>
-          <div class="org">Philadelphia University | Jordan</div>
-          <ul><li>Delivered instruction in Electrical Circuits and Electrical Machines.</li></ul>
-        </div>
-      </section>
-      <div class="two-col">
-        <section>
-          <h2>Education</h2>
-          <div class="education"><h3>Master’s Studies – Telecommunications Engineering</h3><div class="org">Queen’s University Belfast | United Kingdom</div></div>
-          <div class="education"><h3>Bachelor’s Degree – Electrical Engineering</h3><div class="org">Philadelphia University | Jordan</div></div>
-        </section>
-        <section>
-          <h2>Additional Information</h2>
-          <p><strong>Nationality:</strong> Canadian </p>
-          <p><strong>Location:</strong> Amman, Jordan</p>
-          <p><strong>Availability:</strong> Available for suitable opportunities</p>
-          <p><strong>Target roles:</strong> Lab Instructor, Lab Engineer, Lecturer, Research Assistant, Technical Trainer, and Engineering Support</p>
-        </section>
-      </div>
-    </main>
-    <footer>References available upon request.</footer>
-  </div>
+
+<div class="page">
+
+<header>
+
+<h1>Rami Aburabie</h1>
+
+<p class="headline">
+Electrical Engineering - Lab Instructor
+</p>
+
+<div class="contact">
+
+<span>Amman, Jordan</span>
+
+<span>
+<a href="mailto:rami.t.aburabie@gmail.com">
+rami.t.aburabie@gmail.com
+</a>
+</span>
+
+<span>
+<a href="tel:00962-782364265">
+00962-782364265
+</a>
+</span>
+
+<span>
+<a href="https://www.linkedin.com/in/rami-t-aburabie/"
+target="_blank" rel="noopener">
+LinkedIn Profile
+</a>
+</span>
+
+</div>
+
+<!-- LIVE CLOCK AND WEATHER -->
+
+<div class="live-info">
+
+<div class="live-card">
+
+<div class="live-label">📍 Visitor Location</div>
+
+<div class="live-value" id="location">
+Detecting...
+</div>
+
+<div class="live-details" id="timezone">
+Detecting timezone...
+</div>
+
+</div>
+
+<div class="live-card">
+
+<div class="live-label">🕒 Local Time</div>
+
+<div class="live-value" id="localTime">
+Loading...
+</div>
+
+<div class="live-details" id="localDate">
+Loading date...
+</div>
+
+</div>
+
+<div class="live-card">
+
+<div class="live-label">🌤 Current Weather</div>
+
+<div class="live-value" id="temperature">
+Loading...
+</div>
+
+<div class="live-details" id="weatherDescription">
+Retrieving weather...
+</div>
+
+<div class="live-details" id="weatherDetails"></div>
+
+<div class="live-details" id="weatherUpdated"></div>
+
+</div>
+
+</div>
+
+</header>
+
+<main>
+
+<section>
+
+<h2>Professional Profile</h2>
+
+<p class="summary">
+Electrical Engineering professional with more than 20 years
+of experience in university teaching, laboratory instruction,
+and technical support. Experienced in delivering practical
+and theoretical instruction across electronics, electrical
+circuits, telecommunications, signals and systems, and
+digital signal processing. Skilled in developing laboratory
+materials, supporting student projects, operating electronic
+test equipment, and using MATLAB, Simulink, and Python for
+engineering education and analysis. Open to academic,
+laboratory, technical training, and engineering support
+opportunities.
+</p>
+
+</section>
+
+<section>
+
+<h2>Core Skills</h2>
+
+<div class="skills">
+
+<span>Electrical & Electronic Circuits</span>
+<span>Electronics Laboratories</span>
+<span>Digital Signal Processing</span>
+<span>Signals & Systems</span>
+<span>Analog & Digital Communications</span>
+<span>MATLAB / Simulink</span>
+<span>Python</span>
+<span>NumPy · Pandas · SciPy · Matplotlib</span>
+<span>Oscilloscopes & Function Generators</span>
+<span>DC Power Supplies & DMMs</span>
+<span>OrCAD PSpice / Multisim</span>
+<span>Arduino & Raspberry Pi</span>
+<span>Laboratory Safety</span>
+<span>Student Advising</span>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Professional Experience</h2>
+
+<div class="job">
+
+<div class="job-head">
+<h3>Instructor & Laboratory Instructor – Electrical Engineering</h3>
+<span class="date">2015–2026</span>
+</div>
+
+<div class="org">
+American University of the Middle East (AUM) | Kuwait
+</div>
+
+<ul>
+
+<li>Taught and supported courses and laboratories in Digital Signal Processing, Signals & Systems, and Analog & Digital Communications.</li>
+
+<li>Delivered practical sessions using MATLAB/Simulink and Python for engineering analysis and simulation.</li>
+
+<li>Supervised electronics experiments using oscilloscopes, function generators, DC power supplies, digital multimeters, PSpice, and Multisim.</li>
+
+<li>Prepared laboratory manuals, assessments, experiment instructions, and equipment; supported safe laboratory operation.</li>
+
+<li>Guided student projects involving Arduino, Raspberry Pi, sensors, and applied electronics; advised students on registration and academic matters.</li>
+
+</ul>
+
+</div>
+
+<div class="job">
+
+<div class="job-head">
+<h3>Electrical Engineering Instructor</h3>
+<span class="date">Earlier experience</span>
+</div>
+
+<div class="org">
+Philadelphia University | Jordan
+</div>
+
+<ul>
+<li>Delivered instruction in Electrical Circuits and Electrical Machines.</li>
+</ul>
+
+</div>
+
+<div class="job">
+
+<div class="job-head">
+<h3>Telecommunications Engineering Instructor</h3>
+<span class="date">2006–2009</span>
+</div>
+
+<div class="org">
+Arab College & Arab Community College | Amman, Jordan
+</div>
+
+<ul>
+<li>Taught telecommunications engineering subjects, including analog and digital communications, electrical circuits, and electronics.</li>
+</ul>
+
+</div>
+
+<div class="job">
+
+<div class="job-head">
+<h3>Customer Service Representative</h3>
+<span class="date">2010–2015</span>
+</div>
+
+<div class="org">
+Rogers Communications | Canada
+</div>
+
+<ul>
+<li>Worked in customer service, supporting telecommunications customers and resolving service-related enquiries.</li>
+</ul>
+
+</div>
+
+</section>
+
+<div class="two-col">
+
+<section>
+
+<h2>Education</h2>
+
+<div class="education">
+
+<h3>Master’s Studies – Telecommunications Engineering</h3>
+
+<div class="org">
+Queen’s University Belfast | United Kingdom
+</div>
+
+</div>
+
+<div class="education">
+
+<h3>Bachelor’s Degree – Electrical Engineering</h3>
+
+<div class="org">
+Philadelphia University | Jordan
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Additional Information</h2>
+
+<p><strong>Nationality:</strong> Canadian</p>
+
+<p><strong>Location:</strong> Amman, Jordan</p>
+
+<p><strong>Availability:</strong> Available for suitable opportunities</p>
+
+<p><strong>Target roles:</strong> Lab Instructor, Lab Engineer, Lecturer, Research Assistant, Technical Trainer, and Engineering Support</p>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>
+References available upon request.
+</footer>
+
+</div>
+
+
+<!-- LIVE DATA JAVASCRIPT -->
+
+<script>
+
+// ========================================
+// OPENWEATHER API CONFIGURATION
+// ========================================
+
+const OPENWEATHER_API_KEY =
+"bc8edd6661b7f2780585aa7881c29b2d";
+
+
+// ========================================
+// VISITOR LOCATION AND TIMEZONE
+// ========================================
+
+let visitorTimezone = Intl.DateTimeFormat()
+  .resolvedOptions().timeZone;
+
+async function detectVisitor() {
+
+  try {
+
+    const response = await fetch(
+      "https://ipapi.co/json/"
+    );
+
+    if (!response.ok) {
+      throw new Error("Location service unavailable");
+    }
+
+    const data = await response.json();
+
+    const city = data.city || "Unknown city";
+    const country = data.country_name || "";
+    const timezone = data.timezone;
+
+    if (timezone) {
+      visitorTimezone = timezone;
+    }
+
+    document.getElementById("location").textContent =
+      city + ", " + country;
+
+    document.getElementById("timezone").textContent =
+      "Timezone: " + visitorTimezone;
+
+    updateClock();
+
+    // Weather using IP-detected coordinates
+    if (data.latitude && data.longitude) {
+      updateWeather(data.latitude, data.longitude);
+    }
+
+  } catch (error) {
+
+    console.error("Location error:", error);
+
+    document.getElementById("location").textContent =
+      "Location unavailable";
+
+    document.getElementById("timezone").textContent =
+      "Using device timezone";
+
+    updateClock();
+
+  }
+
+}
+
+
+// ========================================
+// LIVE CLOCK
+// ========================================
+
+function updateClock() {
+
+  const now = new Date();
+
+  document.getElementById("localTime").textContent =
+    new Intl.DateTimeFormat("en-GB", {
+
+      timeZone: visitorTimezone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true
+
+    }).format(now);
+
+  document.getElementById("localDate").textContent =
+    new Intl.DateTimeFormat("en-GB", {
+
+      timeZone: visitorTimezone,
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+
+    }).format(now);
+
+}
+
+setInterval(updateClock, 1000);
+
+
+// ========================================
+// WEATHER USING OPENWEATHERMAP
+// ========================================
+
+async function updateWeather(latitude, longitude) {
+
+  try {
+
+    const url =
+      "https://api.openweathermap.org/data/2.5/weather" +
+      "?lat=" + latitude +
+      "&lon=" + longitude +
+      "&appid=" + OPENWEATHER_API_KEY +
+      "&units=metric";
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("Weather API error: " + response.status);
+    }
+
+    const data = await response.json();
+
+    const temp = Math.round(data.main.temp);
+    const feelsLike = Math.round(data.main.feels_like);
+
+    document.getElementById("temperature").textContent =
+      temp + " °C";
+
+    document.getElementById("weatherDescription").textContent =
+      data.weather[0].description;
+
+    document.getElementById("weatherDetails").textContent =
+      "Feels like " + feelsLike +
+      " °C | Humidity " + data.main.humidity +
+      "% | Wind " + data.wind.speed + " m/s";
+
+    document.getElementById("weatherUpdated").textContent =
+      "Updated: " +
+      new Intl.DateTimeFormat("en-GB", {
+        timeZone: visitorTimezone,
+        hour: "2-digit",
+        minute: "2-digit"
+      }).format(new Date());
+
+  } catch (error) {
+
+    console.error("Weather error:", error);
+
+    document.getElementById("temperature").textContent =
+      "-- °C";
+
+    document.getElementById("weatherDescription").textContent =
+      "Weather temporarily unavailable";
+
+    document.getElementById("weatherDetails").textContent =
+      "";
+
+  }
+
+}
+
+
+// ========================================
+// INITIALIZE
+// ========================================
+
+detectVisitor();
+
+// Refresh weather every 15 minutes
+setInterval(() => {
+
+  // Location is refreshed to account for changes
+  detectVisitor();
+
+}, 15 * 60 * 1000);
+
+</script>
+
 </body>
 </html>
