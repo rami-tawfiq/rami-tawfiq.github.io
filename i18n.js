@@ -115,24 +115,100 @@ function setLang(lang) {
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 }
 
-async function detectLang() {
-  const saved = localStorage.getItem("lang");      // visitor's own choice
-  if (saved) return saved;
+const IP_ENDPOINTS = [
+  {
+    url: "https://api.country.is/",
+    parse: (data) => data?.country
+  },
+  {
+    url: "https://get.geojs.io/v1/ip/country.json",
+    parse: (data) => data?.country
+  },
+  {
+    url: "https://ipapi.co/json/",
+    parse: (data) => data?.country_code
+  }
+];
 
-  try {                                            // IP country
-    const res = await fetch("https://api.country.is/", { signal: AbortSignal.timeout(2000) });
-    const { country } = await res.json();
-    if (ARAB.includes(country)) return "ar";
-    if (FRENCH.includes(country)) return "fr";
-  } catch (e) { /* blocked or offline: stay in English */ }
+async function fetchJsonWithTimeout(url, timeoutMs = 4000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function mapCountryToLang(countryCode) {
+  const code = String(countryCode || "").trim().toUpperCase();
+  if (!code) return null;
+  if (ARAB.includes(code)) return "ar";
+  if (FRENCH.includes(code)) return "fr";
   return "en";
 }
 
-// Called by the language buttons
+function mapBrowserLang() {
+  const langs = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ""];
+  for (const raw of langs) {
+    const tag = String(raw).toLowerCase();
+    if (tag.startsWith("ar")) return "ar";
+    if (tag.startsWith("fr")) return "fr";
+  }
+  return "en";
+}
+
+async function detectIpLang() {
+  for (const endpoint of IP_ENDPOINTS) {
+    try {
+      const data = await fetchJsonWithTimeout(endpoint.url, 4000);
+      const mapped = mapCountryToLang(endpoint.parse(data));
+      if (mapped) return mapped;
+    } catch (e) {
+      // Try next provider
+    }
+  }
+  return null;
+}
+
+async function detectLang() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("reset_lang") === "1") {
+    localStorage.removeItem("lang");
+  }
+  const queryLang = params.get("lang");
+  if (queryLang && (queryLang === "en" || T[queryLang])) {
+    localStorage.setItem("lang", queryLang);
+    return queryLang;
+  }
+
+  const saved = localStorage.getItem("lang");
+  if (saved && (saved === "en" || T[saved])) return saved;
+
+  const ipLang = await detectIpLang();
+  if (ipLang) return ipLang;
+
+  return mapBrowserLang();
+}
+
 function chooseLang(lang) {
   localStorage.setItem("lang", lang);
   setLang(lang);
 }
+
+function resetLang() {
+  localStorage.removeItem("lang");
+  return detectLang().then(setLang);
+}
+
+window.ramiI18n = { setLang, chooseLang, detectLang, resetLang };
 
 // Hide the page until the language is ready, so English does not flash first
 const root = document.documentElement;
